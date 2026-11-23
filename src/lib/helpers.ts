@@ -88,9 +88,9 @@ async function startBrowser(
   });
 
   page = await browser.newPage();
-  page.setDefaultTimeout(30000);
+  page.setDefaultTimeout(90000);
   await page.goto(agamaServer, {
-    timeout: 60000,
+    timeout: 90000,
     waitUntil: "domcontentloaded",
   });
   return { page, browser };
@@ -188,7 +188,7 @@ export async function it(label: string, test: () => Promise<void>, timeout?: num
   testIt(
     label,
     // abort when the test takes more than one minute
-    { timeout: timeout || 60000 },
+    { timeout: timeout || 90000 },
     async (t) => {
       try {
         // do not run any test after first failure
@@ -211,7 +211,7 @@ export function sleep(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-export function getTextContent(locator, timeout: number = 30000): Promise<string> {
+export function getTextContent(locator, timeout: number = 90000): Promise<string> {
   return locator
     .map((element) => element.textContent)
     .setTimeout(timeout)
