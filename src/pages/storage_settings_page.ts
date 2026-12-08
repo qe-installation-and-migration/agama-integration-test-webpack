@@ -40,8 +40,10 @@ export class StorageSettingsPage {
   private readonly ActivateZfcpLink = () =>
     this.page.locator("::-p-aria(Activate zFCP disks[role='link'])");
 
-  private readonly addLvmVolumeLink = () =>
-    this.page.locator("::-p-aria(Add LVM volume group[role='button'])");
+  private readonly addLvmVolumeMenuitem = () =>
+    this.page.locator(
+      "::-p-aria(Add LVM volume group Define a new LVM on top of one or several disks[role='menuitem'])",
+    );
 
   private readonly expandPartitionsButton = () =>
     this.page.locator("::-p-aria(New partitions will be created[role='button'])");
@@ -127,7 +129,7 @@ export class StorageSettingsPage {
   }
 
   async addLvmVolumeGroup() {
-    await this.addLvmVolumeLink().click();
+    await this.addLvmVolumeMenuitem().click();
   }
 
   async waitForElement(element, timeout) {
