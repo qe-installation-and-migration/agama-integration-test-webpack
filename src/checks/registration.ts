@@ -48,8 +48,11 @@ export function enterProductRegistration({
       productRegistration = new RegistrationSCCPage(page);
       await productRegistration.fillCode(code);
     }
-    await waitUntilOverlaySettled(() => productRegistration.register());
-  });
+    await waitUntilOverlaySettled(
+      () => productRegistration.register(),
+      Boolean(url?.startsWith("https")),
+    );
+  }, 300_000);
 
   if (url?.startsWith("https")) {
     it("should handle HTTPS certificate trust for custom registration server", async function () {
@@ -67,7 +70,7 @@ export function enterProductRegistration({
         "RMT Certificate Authority",
       );
       await trustRegistration.trustCertificate();
-    });
+    }, 300_000);
   }
 
   it("should display product has been registered", async function () {
@@ -139,7 +142,7 @@ export function verifyRegistrationWarniningAlerts(): void {
     const productRegistrationCustom = new RegistrationCustomPage(page);
 
     await productRegistrationCustom.fillCode("1234invalid4321");
-    await productRegistrationCustom.register();
+    await waitUntilOverlaySettled(() => productRegistrationCustom.register());
 
     const warningText = await getTextContent(
       productRegistrationCustom.alertWarningUnknownRegistrationCodeText(),

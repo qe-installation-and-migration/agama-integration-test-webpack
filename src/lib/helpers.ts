@@ -224,14 +224,19 @@ export function getValue(locator): Promise<string> {
 
 export async function waitUntilOverlaySettled(
   action: () => Promise<void>,
-  expectQuestionInterruption = false
+  expectQuestionInterruption = false,
+  disappearTimeout = 240_000,
 ) {
-  const selector = '[role="alert"].agm-main-content-overlay';
+  const selectors = [
+    '[role="alert"].agm-main-content-overlay',
+    'button[type="submit"].pf-m-in-progress',
+  ];
 
   const start = Date.now();
 
   // Start watching for overlay BEFORE executing the action
-  const appearancePromise = page.waitForSelector(selector, { visible: true, timeout: 10000 })
+  const appearancePromise = page
+    .waitForSelector(selectors.join(", "), { visible: true, timeout: 10000 })
     .catch(() => {
       debugLog("Overlay did not appear within 10000ms after action. Moving on...");
       return null;
@@ -245,8 +250,12 @@ export async function waitUntilOverlaySettled(
 
   if (appeared && !expectQuestionInterruption) {
     debugLog("Overlay detected. Waiting for it to disappear...");
-    await page.waitForSelector(selector, { hidden: true });
 
+    await Promise.all(
+      selectors.map(async (selector) => {
+        await page.waitForSelector(selector, { hidden: true, timeout: disappearTimeout });
+      }),
+    );
     const duration = Date.now() - start;
     debugLog(`Overlay cleared after ${duration}ms`);
   } else if (appeared && expectQuestionInterruption) {
