@@ -224,7 +224,8 @@ export function getValue(locator): Promise<string> {
 
 export async function waitUntilOverlaySettled(
   action: () => Promise<void>,
-  expectQuestionInterruption = false
+  expectQuestionInterruption = false,
+  disappearTimeout = 30_000,
 ) {
   const selector = '[role="alert"].agm-main-content-overlay';
 
@@ -245,7 +246,8 @@ export async function waitUntilOverlaySettled(
 
   if (appeared && !expectQuestionInterruption) {
     debugLog("Overlay detected. Waiting for it to disappear...");
-    await page.waitForSelector(selector, { hidden: true });
+
+    await page.waitForSelector(selector, { hidden: true, timeout: disappearTimeout });
 
     const duration = Date.now() - start;
     debugLog(`Overlay cleared after ${duration}ms`);

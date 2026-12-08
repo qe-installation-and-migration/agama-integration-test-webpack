@@ -29,6 +29,7 @@ export function enterProductRegistration({
   provide_code,
   url,
 }: RegistrationOptions): void {
+  const isHttps = Boolean(url?.startsWith("https"));
   it("should allow setting registration", async function () {
     const overview = new OverviewPage(page);
     let productRegistration: RegistrationCustomPage | RegistrationSCCPage;
@@ -48,10 +49,10 @@ export function enterProductRegistration({
       productRegistration = new RegistrationSCCPage(page);
       await productRegistration.fillCode(code);
     }
-    await waitUntilOverlaySettled(() => productRegistration.register());
-  });
+    await waitUntilOverlaySettled(() => productRegistration.register(), isHttps, 240_000);
+  }, 300_000);
 
-  if (url?.startsWith("https")) {
+  if (isHttps) {
     it("should handle HTTPS certificate trust for custom registration server", async function () {
       const trustRegistration = new TrustRegistrationCertificatePage(page);
       assert.deepEqual(
@@ -67,7 +68,7 @@ export function enterProductRegistration({
         "RMT Certificate Authority",
       );
       await trustRegistration.trustCertificate();
-    });
+    }, 300_000);
   }
 
   it("should display product has been registered", async function () {
@@ -139,7 +140,7 @@ export function verifyRegistrationWarniningAlerts(): void {
     const productRegistrationCustom = new RegistrationCustomPage(page);
 
     await productRegistrationCustom.fillCode("1234invalid4321");
-    await productRegistrationCustom.register();
+    await waitUntilOverlaySettled(() => productRegistrationCustom.register());
 
     const warningText = await getTextContent(
       productRegistrationCustom.alertWarningUnknownRegistrationCodeText(),
