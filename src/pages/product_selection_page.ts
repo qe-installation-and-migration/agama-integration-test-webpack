@@ -38,6 +38,7 @@ export class ProductSelectionPage {
     if (productId) {
       candidates.push(
         this.selectButtonWithProductAndVersion(mode, version, "", productId).waitHandle(),
+        this.selectButtonWithProductAndVersion(mode, version, " Alpha", productId).waitHandle(),
       );
     }
     const button = await Promise.any(candidates);
