@@ -45,11 +45,12 @@ export class StorageSettingsPage {
       "::-p-aria(Add LVM volume group Define a new LVM on top of one or several disks[role='menuitem'])",
     );
 
+  // investigate: aria cannot be used
   private readonly expandPartitionsButton = () =>
-    this.page.locator("::-p-aria(New partitions will be created[role='button'])");
+    this.page.locator("::-p-text(New partitions will be created)");
 
   private readonly optionsForPartitionRootListitem = () =>
-    this.page.locator("::-p-aria(Options for partition /[role='listitem'])");
+    this.page.locator("::-p-aria(Options for partition /)");
 
   private readonly editRootPartitionMenuitem = () =>
     this.page.locator("::-p-aria(Edit /[role='menuitem'])");
