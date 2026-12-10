@@ -1,4 +1,4 @@
-import { it, page, waitOnNewFile } from "../lib/helpers";
+import { it, page, waitOnNewFile, waitOnFile } from "../lib/helpers";
 import { ToolbarPage } from "../pages/toolbar_page";
 import { InstallationSettingsInJsonFormatPage } from "../pages/installation_settings_in_json_format_page";
 import fs from "fs";
@@ -28,11 +28,12 @@ export function downloadConfiguration() {
       path.join(os.homedir(), "Downloads"),
       "agama-config-",
     );
-    assert(downloadedFile.length > 0, "No json file has been found in the download directory.");
 
+    await waitOnFile(downloadedFile);
     const downloadedConfiguration = fs.readFileSync(downloadedFile, "utf8");
+    const config = JSON.parse(downloadedConfiguration);
     assert(
-      downloadedConfiguration.includes('"product"'),
+      config?.product,
       `Downloaded configuration has no product section: ${downloadedConfiguration}`,
     );
 
