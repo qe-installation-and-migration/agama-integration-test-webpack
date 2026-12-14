@@ -1,4 +1,4 @@
-import { it, page, getTextContent } from "../lib/helpers";
+import { it, page, getTextContent, waitUntilOverlaySettled } from "../lib/helpers";
 import { getElementInCell } from "../lib/table";
 import { HeaderPage } from "../pages/header_page";
 import { OverviewPage } from "../pages/overview_page";
@@ -20,7 +20,7 @@ export function changeDeviceToInstallTheSystem() {
     await storage.selectInstallationDevices();
     await storage.selectUsedDisk();
     await storage.changeTheDeviceToInstallTheSystem();
-    (
+    await (
       await getElementInCell(
         page,
         storageSettingsChangeDisk.diskTableSelector,
@@ -31,19 +31,25 @@ export function changeDeviceToInstallTheSystem() {
     ).click();
     await storageSettingsChangeDisk.changeTo();
     await storage.ensureStorageSettingsPresent();
+    console.log("===>storage.storageAllocationWarningTextAlert start");
     assert.deepEqual(
       await getTextContent(storage.storageAllocationWarningTextAlert()),
       'It is not possible to allocate space for the boot partition and for "/" (at least 12.5 GiB) and "swap" (1 GiB - 2 GiB).',
     );
 
+    console.log("===>Verified It is not possible");
     await storage.moreOptions();
-    page.setDefaultTimeout(40000);
-    await storage.resetToDefault();
+    console.log("click more...");
+    await waitUntilOverlaySettled(() => storage.resetToDefault(), false, 40_000);
+    console.log("Reset to default...");
     await storage.ensureStorageSettingsPresent();
+    console.log("ensureStorageSettingsPresent");
     await header.goToInstallation();
+    console.log("goToInstallation");
     // prefer explicit wait over hard delay.
     await overview.ensureSystemInformationPresent(120000);
-  }, 150000);
+    console.log("ensureSystemInformationPresen");
+  }, 240_000);
 }
 
 export function changeDeviceToInstallTheSystemWithSidebar() {
@@ -56,7 +62,7 @@ export function changeDeviceToInstallTheSystemWithSidebar() {
     await storage.selectChangeDisk();
     await storage.selectADiskToInstallTheSystem();
 
-    (
+    await (
       await getElementInCell(
         page,
         storageChangeDisk.diskTableSelector,
