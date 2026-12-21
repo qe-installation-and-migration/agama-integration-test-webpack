@@ -26,6 +26,23 @@ export function createAdministratorAccount(password: string) {
   });
 }
 
+export function createAdministratorAccountReturningToOverview(password: string) {
+  it("should define an administrator user", async function () {
+    const defineAdministratorUser = new AuthenticationWithRootLoginPassword(page);
+    const overview = new OverviewPage(page);
+
+    await overview.goToAuthentication();
+
+    await defineAdministratorUser.defineAnAdministratorUser();
+    await defineAdministratorUser.fillFullName("Bernhard M. Wiedemann");
+    await defineAdministratorUser.fillUserName("bernhard");
+    await defineAdministratorUser.fillPassword(password);
+    await defineAdministratorUser.fillPasswordConfirmation(password);
+    // accepting already takes us back to the installation overview
+    await waitUntilOverlaySettled(() => defineAdministratorUser.accept());
+  });
+}
+
 export function createFirstUserWithSidebar(password: string) {
   it("should create first user", async function () {
     const users = new UsersPage(page);
@@ -58,6 +75,21 @@ export function editRootUserLoginMethod(password: string) {
     await setARootPassword.fillRootPasswordConfirmation(password);
     await waitUntilOverlaySettled(() => setARootPassword.accept());
     await header.goToInstallation();
+  });
+}
+
+export function editRootUserLoginMethodReturningToOverview(password: string) {
+  it("should enable the root account", async function () {
+    const overview = new OverviewPage(page);
+    const setARootPassword = new AuthenticationWithRootLoginPassword(page);
+
+    await overview.goToAuthentication();
+    await setARootPassword.selectRootLoginMethod();
+    await setARootPassword.selectPasswordAsRootLoginMethod();
+    await setARootPassword.fillRootPassword(password);
+    await setARootPassword.fillRootPasswordConfirmation(password);
+    // accepting already takes us back to the installation overview
+    await waitUntilOverlaySettled(() => setARootPassword.accept());
   });
 }
 
