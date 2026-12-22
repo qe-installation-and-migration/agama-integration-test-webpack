@@ -19,17 +19,11 @@ export class StorageSettingsPage {
   private readonly installationDevicesTab = () =>
     this.page.locator("::-p-aria(Installation devices[role='tab'])");
 
-  private readonly encryptionHeading = () =>
-    this.page.locator("::-p-aria(Encryption[role='heading'])");
-
-  private readonly changeEncryptionLink = () =>
-    this.page.locator('::-p-aria([name="Change"][role="link"])');
-
   public readonly encryptionIsEnabledText = () =>
-    this.page.locator("::-p-text(Encryption is enabled)");
+    this.page.locator("::-p-text(Encryption: enabled)");
 
   public readonly encryptionIsDisabledText = () =>
-    this.page.locator("::-p-text(Encryption is disabled)");
+    this.page.locator("::-p-text(Encryption: disabled)");
 
   private readonly manageDasdLink = () =>
     this.page.locator("::-p-aria(Manage DASD devices[role='link'])");
@@ -104,14 +98,6 @@ export class StorageSettingsPage {
 
   async selectInstallationDevices() {
     await this.installationDevicesTab().click();
-  }
-
-  async selectEncryption() {
-    await this.encryptionHeading().click();
-  }
-
-  async changeEncryption() {
-    await this.changeEncryptionLink().click();
   }
 
   async manageDasd() {

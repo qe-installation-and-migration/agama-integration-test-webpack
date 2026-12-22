@@ -13,8 +13,7 @@ export function enableEncryption(password: string) {
     const header = new HeaderPage(page);
 
     await overview.goToStorage();
-    await storageSettings.selectEncryption();
-    await storageSettings.changeEncryption();
+    await storageSettings.editEncryption();
     await encryptionSettings.markEncryptTheSystem();
     await encryptionSettings.fillPassword(password);
     await encryptionSettings.fillPasswordConfirmation(password);
@@ -31,9 +30,8 @@ export function verifyEncryptionEnabled() {
     const storageSettings = new StorageSettingsPage(page);
 
     await overview.goToStorage();
-    await storageSettings.selectEncryption();
     const elementText = await getTextContent(storageSettings.encryptionIsEnabledText());
-    assert.deepEqual(elementText, "Encryption is enabled");
+    assert.deepEqual(elementText, "Encryption: enabled");
     await header.goToInstallation();
   });
 }
@@ -46,13 +44,12 @@ export function disableEncryption() {
     const header = new HeaderPage(page);
 
     await overview.goToStorage();
-    await storageSettings.selectEncryption();
-    await storageSettings.changeEncryption();
+    await storageSettings.editEncryption();
     await encryptionSettings.unmarkEncryptTheSystem();
     await encryptionSettings.accept();
 
     const elementText = await getTextContent(storageSettings.encryptionIsDisabledText());
-    assert.deepEqual(elementText, "Encryption is disabled");
+    assert.deepEqual(elementText, "Encryption: disabled");
     await header.goToInstallation();
   });
 }
