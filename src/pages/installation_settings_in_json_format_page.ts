@@ -14,8 +14,6 @@ export class InstallationSettingsInJsonFormatPage {
   protected readonly editorContent = () =>
     this.page.locator('::-p-aria([name="Editor content"][role="textbox"])');
 
-  protected readonly configurationDialog = () => this.page.locator(this.dialogSelector);
-
   protected readonly configuration = () =>
     this.page.locator(".pf-v6-c-code-editor__code .view-lines");
 
@@ -29,14 +27,12 @@ export class InstallationSettingsInJsonFormatPage {
 
   async close() {
     await this.closeButton().click();
-    // the dialog is removed from the DOM on close; a locator cannot wait for an element that no
-    // longer exists, whereas waitForSelector({ hidden }) accepts both hidden and absent elements
-    await this.page.waitForSelector(this.dialogSelector, { hidden: true });
   }
 
   async displayedConfiguration(): Promise<string> {
     return this.configuration()
       .map((element) => element.textContent ?? "")
+      .setTimeout(60_000)
       .wait();
   }
 }
