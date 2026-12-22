@@ -9,7 +9,6 @@ export class ToolbarPage {
   private readonly showConfigurationMenuitem = () =>
     this.page.locator('::-p-aria(Show configuration[role="menuitem"])');
 
-  private readonly optionsToggle = () => this.page.locator("::-p-aria(Options toggle)");
   private readonly downloadLogsMenuItem = () => this.page.locator("::-p-aria(Download logs)");
   public readonly successAlertHeading = () =>
     this.page.locator(".pf-v6-c-alert.pf-m-success h4::-p-text(Installation logs download)");
@@ -30,11 +29,7 @@ export class ToolbarPage {
   }
 
   async openMoreOptions() {
-    const toggle = await Promise.any([
-      this.moreOptionsButton().waitHandle(),
-      this.optionsToggle().waitHandle(),
-    ]);
-    await toggle.click();
+    await this.moreOptionsButton().click();
   }
 
   async downloadLogs() {
