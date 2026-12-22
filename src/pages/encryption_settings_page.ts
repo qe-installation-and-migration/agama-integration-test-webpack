@@ -3,11 +3,16 @@ import { type Page } from "puppeteer-core";
 export class EncryptionSettingsPage {
   private readonly page: Page;
 
-  private readonly encryptTheSystemCheckedCheckbox = () =>
-    this.page.locator("::-p-aria(Encrypt the system)[type=checkbox]:checked");
+  private readonly encryptionModeButton = () =>
+    this.page.locator('::-p-aria([name="Encryption"][role="button"])');
 
-  private readonly encryptTheSystemNotCheckedCheckbox = () =>
-    this.page.locator("::-p-aria(Encrypt the system)[type=checkbox]:not(:checked)");
+  private readonly encryptTheSystemOption = () =>
+    this.page.locator(
+      "::-p-aria(Enabled Encrypt the information, the password will be requested on each boot[role='option'])",
+    );
+
+  private readonly doNotEncryptTheSystemOption = () =>
+    this.page.locator("::-p-aria(Disabled Keep the new file systems unencrypted[role='option'])");
 
   private readonly passwordInput = () => this.page.locator("#password");
   private readonly passwordConfirmationInput = () => this.page.locator("#passwordConfirmation");
@@ -18,13 +23,13 @@ export class EncryptionSettingsPage {
   }
 
   async markEncryptTheSystem() {
-    await this.encryptTheSystemNotCheckedCheckbox().click();
-    await this.encryptTheSystemCheckedCheckbox().wait();
+    await this.encryptionModeButton().click();
+    await this.encryptTheSystemOption().click();
   }
 
   async unmarkEncryptTheSystem() {
-    await this.encryptTheSystemCheckedCheckbox().click();
-    await this.encryptTheSystemNotCheckedCheckbox().wait();
+    await this.encryptionModeButton().click();
+    await this.doNotEncryptTheSystemOption().click();
   }
 
   async fillPassword(password: string) {
