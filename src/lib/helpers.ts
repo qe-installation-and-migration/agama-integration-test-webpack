@@ -207,6 +207,7 @@ export async function it(label: string, test: () => Promise<void>, timeout?: num
   );
 }
 
+// ts-prune-ignore-next
 export function sleep(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -259,6 +260,7 @@ export async function waitUntilOverlaySettled(
 // eslint-disable-next-line
 export type GConstructor<T = {}> = new (...args: any[]) => T;
 
+// wait for a downloaded file whose name is only known at runtime, it returns its full path
 export async function waitOnFile(filePath: string): Promise<void> {
   const opts = {
     resources: [filePath],
@@ -274,7 +276,6 @@ export async function waitOnFile(filePath: string): Promise<void> {
   }
 }
 
-// wait for a downloaded file whose name is only known at runtime, it returns its full path
 export async function waitOnNewFile(
   action: () => Promise<void>,
   folder: string,

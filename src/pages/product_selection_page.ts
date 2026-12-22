@@ -11,12 +11,12 @@ export class ProductSelectionPage {
   protected readonly selectButtonWithProductAndVersion = (
     mode: string,
     version: string,
-    suffix: string = "",
-    productId?: string,
+    productId: string,
   ) => {
     const sap = productId === "SLES_SAP" ? " for SAP applications" : "";
+    const modePrefix = mode && mode !== "none" ? `${mode} ` : "";
     return this.page.locator(
-      `::-p-aria(Select ${mode} SUSE Linux Enterprise Server${sap} ${version}${suffix}[role='button'])`,
+      `::-p-aria(Select ${modePrefix}SUSE Linux Enterprise Server${sap} ${version} Alpha[role='button'])`,
     );
   };
 
@@ -29,20 +29,12 @@ export class ProductSelectionPage {
     await this.productId(id).click();
   }
 
-  async select(mode: string = "", version: string = "", productId?: string) {
-    const candidates = [
-      this.selectButton().waitHandle(),
-      this.selectButtonWithProductAndVersion(mode, version).waitHandle(),
-      this.selectButtonWithProductAndVersion(mode, version, " Alpha").waitHandle(),
-    ];
-    if (productId) {
-      candidates.push(
-        this.selectButtonWithProductAndVersion(mode, version, "", productId).waitHandle(),
-        this.selectButtonWithProductAndVersion(mode, version, " Alpha", productId).waitHandle(),
-      );
-    }
-    const button = await Promise.any(candidates);
-    await button.click();
+  async select() {
+    await this.selectButton().click();
+  }
+
+  async selectWithProductAndVersion(mode: string, version: string, productId: string) {
+    await this.selectButtonWithProductAndVersion(mode, version, productId).click();
   }
 
   async selectByName(name: string) {

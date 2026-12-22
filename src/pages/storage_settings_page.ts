@@ -13,17 +13,14 @@ export class StorageSettingsPage {
   private readonly selectDeviceToInstallButton = () =>
     this.page.locator("::-p-aria(Change the device to install the system[role='button'])");
 
-  private readonly selectDiskToInstallButton = () =>
-    this.page.locator("::-p-aria(Change the disk to install the system[role='button'])");
-
   private readonly editEncryptionButton = () =>
     this.page.locator("a[href='#/storage/encryption/edit']");
 
   private readonly installationDevicesTab = () =>
     this.page.locator("::-p-aria(Installation devices[role='tab'])");
 
-  private readonly encryptionTab = () =>
-    this.page.locator("::-p-aria(Encryption[role='tab']), ::-p-aria(Encryption[role='heading'])");
+  private readonly encryptionHeading = () =>
+    this.page.locator("::-p-aria(Encryption[role='heading'])");
 
   private readonly changeEncryptionLink = () =>
     this.page.locator('::-p-aria([name="Change"][role="link"])');
@@ -94,11 +91,7 @@ export class StorageSettingsPage {
   }
 
   async changeTheDeviceToInstallTheSystem() {
-    const element = await Promise.any([
-      this.selectDeviceToInstallButton().waitHandle(),
-      this.selectDiskToInstallButton().waitHandle(),
-    ]);
-    await element.click();
+    await this.selectDeviceToInstallButton().click();
   }
 
   async selectMoreDevices() {
@@ -114,7 +107,7 @@ export class StorageSettingsPage {
   }
 
   async selectEncryption() {
-    await this.encryptionTab().click();
+    await this.encryptionHeading().click();
   }
 
   async changeEncryption() {
