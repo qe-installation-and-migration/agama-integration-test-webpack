@@ -10,6 +10,7 @@ export class HeaderPage {
   }
 
   async goToInstallation() {
+    if (this.page.url().endsWith("#/")) return;
     await this.installationLink().click();
   }
 
