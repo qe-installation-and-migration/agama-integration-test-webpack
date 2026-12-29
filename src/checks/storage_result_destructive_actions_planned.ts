@@ -1,13 +1,15 @@
 import { it, page } from "../lib/helpers";
 import { HeaderPage } from "../pages/header_page";
 import { OverviewPage } from "../pages/overview_page";
-import { StorageResultPage } from "../pages/storage_result_page";
+import { PlannedStorageChangesPage } from "../pages/planned_storage_changes_page";
+import { StorageSettingsPage } from "../pages/storage_settings_page";
 
 export function verifyDecryptDestructiveActions() {
   it("should display a list of destructive actions", async function () {
     await new OverviewPage(page).goToStorage();
-    const storage = new StorageResultPage(page);
-    await storage.scrollToDestructiveActionsList();
+    await new StorageSettingsPage(page).previewResult();
+    const plannedChanges = new PlannedStorageChangesPage(page);
+    await plannedChanges.ensureShown();
     for (const action of [
       "btrfs on /dev/system/lv",
       "logical volume lv",
@@ -18,8 +20,9 @@ export function verifyDecryptDestructiveActions() {
       "partition /dev/vda2",
       "GPT",
     ]) {
-      await storage.destructiveActionText(action).wait();
+      await plannedChanges.destructiveActionText(action).wait();
     }
+    await plannedChanges.close();
     await new HeaderPage(page).goToInstallation();
   });
 }

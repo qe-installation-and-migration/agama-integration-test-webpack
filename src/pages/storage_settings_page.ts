@@ -72,6 +72,9 @@ export class StorageSettingsPage {
   private readonly addDeviceMenuitem = () =>
     this.page.locator("::-p-aria(Add device menu[role='menuitem'])");
 
+  private readonly previewResultButton = () =>
+    this.page.locator('::-p-aria([name="Preview result…"][role="button"])');
+
   constructor(page: Page) {
     this.page = page;
   }
@@ -90,6 +93,10 @@ export class StorageSettingsPage {
 
   async selectMoreDevices() {
     await this.selectMoreDevicesButton().click();
+  }
+
+  async previewResult() {
+    await this.previewResultButton().click();
   }
 
   async editEncryption() {
