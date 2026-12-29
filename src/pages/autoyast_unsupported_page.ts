@@ -2,7 +2,7 @@ import { type Page } from "puppeteer-core";
 
 export class AutoyastUnsupportedPage {
   private readonly page: Page;
-  private readonly abortButton = () => this.page.locator("button::-p-text(Abort)");
+  private readonly skipButton = () => this.page.locator("::-p-aria(Skip[role='button'])");
   private readonly continueButton = () => this.page.locator("button::-p-text(Continue)");
   // atm we cannot be more specific to distinguish the section which belongs each element due to some
   // problem with puppeteer when running so many asyn calls, so this locator is used for both sections
@@ -14,7 +14,7 @@ export class AutoyastUnsupportedPage {
   }
 
   async abort() {
-    await this.abortButton().click();
+    await this.skipButton().click();
   }
 
   async continue() {

@@ -80,7 +80,10 @@ between alternative UIs. When the UI changes, update the locator instead of addi
 **Page objects** expose locators as arrow-function properties (`private readonly fooButton = () =>
 this.page.locator(...)`) so they are evaluated lazily. Optional UI capabilities are composed with
 TypeScript mixins over a `GConstructor` base — see `LicenseAcceptable` / `ModeSelectable` in
-`src/pages/product_selection_page.ts`.
+`src/pages/product_selection_page.ts`. Name a locator property after the control it finds, not after
+the action the test performs with it, and rename the property when the UI renames that control (a
+`skipButton` for a button labelled "Skip", not an `abortButton`): a name the UI no longer shows is
+how a stale locator goes unnoticed.
 
 **Always identify elements by ARIA name *and* role.** Use Puppeteer's `::-p-aria()`
 pseudo-selector with both attributes, not the name alone:
