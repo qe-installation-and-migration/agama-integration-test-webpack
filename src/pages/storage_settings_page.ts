@@ -6,15 +6,17 @@ export class StorageSettingsPage {
   private readonly selectMoreDevicesButton = () =>
     this.page.locator("::-p-aria(More devices[role='button'])");
 
-  private readonly useDiskButton = () => this.page.locator("::-p-aria(Use disk[role='button'])");
+  // investigate: aria cannot be used
+  private readonly useDiskButton = () => this.page.locator("::-p-text(Use disk)");
 
   private readonly settingsHeading = () => this.page.locator("::-p-aria(Settings[role='heading'])");
 
-  private readonly selectDeviceToInstallButton = () =>
-    this.page.locator("::-p-aria(Change the device to install the system[role='button'])");
+  private readonly selectDeviceToInstallMenuitem = () =>
+    this.page.locator("::-p-aria([name='Change device menu'][role='menuitem'])");
 
+  // investigate: aria cannot be used
   private readonly selectDiskToInstallButton = () =>
-    this.page.locator("::-p-aria(Change the disk to install the system[role='button'])");
+    this.page.locator("::-p-text(Change the disk to install the system)");
 
   private readonly editEncryptionButton = () =>
     this.page.locator("a[href='#/storage/encryption/edit']");
@@ -58,13 +60,12 @@ export class StorageSettingsPage {
   private readonly threeDotsButton = () =>
     this.page.locator('::-p-aria([role="button"]):not([aria-label]):has(svg.agm-three-dots-icon)');
 
+  // investigate: aria cannot be used
   public readonly storageAllocationWarningTextAlert = () =>
-    this.page.locator(
-      "::-p-aria(It is not possible to allocate space for the boot partition[role='alert'])",
-    );
+    this.page.locator("::-p-text(It is not possible to allocate space for the boot partition)");
 
   private readonly resetToDefaultsMenuitem = () =>
-    this.page.locator("::-p-aria(Reset to defaults[role='menuitem'])");
+    this.page.locator('button[role="menuitem"]::-p-text(Reset to defaults)');
 
   private readonly notConfiguredYetButton = () =>
     this.page.locator("::-p-aria(Not configured yet[role='button'])");
@@ -95,7 +96,7 @@ export class StorageSettingsPage {
 
   async changeTheDeviceToInstallTheSystem() {
     const element = await Promise.any([
-      this.selectDeviceToInstallButton().waitHandle(),
+      this.selectDeviceToInstallMenuitem().waitHandle(),
       this.selectDiskToInstallButton().waitHandle(),
     ]);
     await element.click();

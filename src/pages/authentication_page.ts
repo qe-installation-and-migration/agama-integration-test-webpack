@@ -34,7 +34,7 @@ class AuthenticationAdministratorAccountPage {
 
   // investigate: aria cannot be used
   public readonly alertPasswordFailDictionaryCheckText = () =>
-    this.page.locator("::-p-text(it is too simplistic/systematic)");
+    this.page.locator("::-p-text(it is too simplistic)");
 
   constructor(page: Page) {
     this.page = page;

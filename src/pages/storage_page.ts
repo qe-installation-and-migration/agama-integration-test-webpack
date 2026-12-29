@@ -15,8 +15,8 @@ export class StoragePage {
       "::-p-aria(It is not possible to allocate space for the boot partition[role='heading'])",
     );
 
-  private readonly resetToDefaultsMenuitem = () =>
-    this.page.locator("::-p-aria(Reset to defaults[role='menuitem'])");
+  // investigate: aria cannot be used
+  private readonly resetToDefaultsButton = () => this.page.locator("::-p-text(Reset to defaults)");
 
   private readonly expandPartitionsButton = () =>
     this.page.locator("::-p-aria(New partitions will be created[role='button'])");
@@ -60,7 +60,7 @@ export class StoragePage {
   }
 
   async resetToDefault() {
-    await this.resetToDefaultsMenuitem().click();
+    await this.resetToDefaultsButton().click();
   }
 
   async expandPartitions() {

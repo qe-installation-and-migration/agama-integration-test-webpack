@@ -128,32 +128,32 @@ export function verifyRegistrationWarniningAlerts(): void {
     const productRegistrationCustom = new RegistrationCustomPage(page);
 
     await overview.goToRegistration();
-    await productRegistrationCustom.register();
+    await waitUntilOverlaySettled(() => productRegistrationCustom.register(), false, 60_000);
 
     const warningText = await getTextContent(
       productRegistrationCustom.alertWarningEnterARegistrationCodeText(),
     );
     assert.deepEqual(warningText, "Please provide Registration Code.");
-  });
+  }, 70_000);
 
   it("should show warning alert for invalid registration code", async function () {
     const productRegistrationCustom = new RegistrationCustomPage(page);
 
     await productRegistrationCustom.fillCode("1234invalid4321");
-    await waitUntilOverlaySettled(() => productRegistrationCustom.register());
+    await waitUntilOverlaySettled(() => productRegistrationCustom.register(), false, 60_000);
 
     const warningText = await getTextContent(
       productRegistrationCustom.alertWarningUnknownRegistrationCodeText(),
     );
     assert.deepEqual(warningText, "Unknown Registration Code.");
-  });
+  }, 70_000);
 
   it("should show warning alert for invalid custom registration server", async function () {
     const productRegistrationCustom = new RegistrationCustomPage(page);
     const header = new HeaderPage(page);
 
     await productRegistrationCustom.fillServerUrl("http://scc.example.net");
-    await productRegistrationCustom.register();
+    await waitUntilOverlaySettled(() => productRegistrationCustom.register(), false, 60_000);
 
     const warningText = await getTextContent(
       productRegistrationCustom.alertWarningNetworkErrorText(),
@@ -161,7 +161,7 @@ export function verifyRegistrationWarniningAlerts(): void {
     assert.match(warningText, /Network error: dial tcp: lookup .+ on .+: no such host/);
 
     await header.goToInstallation();
-  }, 90000);
+  }, 70_000);
 }
 
 export function enterProductRegistrationWithSidebar({
