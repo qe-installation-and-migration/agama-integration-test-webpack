@@ -3,9 +3,12 @@ import { type Page } from "puppeteer-core";
 export class TrustRegistrationCertificatePage {
   private readonly page: Page;
 
-  readonly titleText = () => this.page.locator("::-p-text(Registration certificate)");
+  readonly titleText = () => this.page.locator("::-p-text(Self-signed certificate)");
+
   readonly questionText = () =>
-    this.page.locator("::-p-text(Do you want to trust it and register the product?)");
+    this.page.locator(
+      "::-p-text(The registration server uses a self-signed certificate. Do you want to trust the certificate?)",
+    );
 
   readonly urlText = (expectedUrl: string) =>
     this.page.locator(`xpath=//text()[contains(., "${expectedUrl}")]/..`);
