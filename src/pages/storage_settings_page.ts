@@ -6,18 +6,11 @@ export class StorageSettingsPage {
   private readonly addMoreDevicesButton = () =>
     this.page.locator("::-p-aria(Add more devices[role='button'])");
 
-  private readonly useDiskButton = () => this.page.locator("::-p-aria(Use disk[role='button'])");
-
-  private readonly settingsHeading = () => this.page.locator("::-p-aria(Settings[role='heading'])");
-
-  private readonly selectDeviceToInstallButton = () =>
-    this.page.locator("::-p-aria(Change the device to install the system[role='button'])");
+  private readonly installationDevicesCaption = () =>
+    this.page.locator("::-p-text(Devices of the installation)");
 
   private readonly editEncryptionButton = () =>
     this.page.locator("a[href='#/storage/encryption/edit']");
-
-  private readonly installationDevicesTab = () =>
-    this.page.locator("::-p-aria(Installation devices[role='tab'])");
 
   public readonly encryptionIsEnabledText = () =>
     this.page.locator("::-p-text(Encryption: enabled)");
@@ -43,22 +36,36 @@ export class StorageSettingsPage {
   private readonly deviceDetailsMenuitem = () =>
     this.page.locator("::-p-aria(Details Customize how the disk will be used[role='menuitem'])");
 
+  private readonly changeTargetDiskMenuitem = () =>
+    this.page.locator(
+      "::-p-aria(Change target disk Choose a different device to install the system[role='menuitem'])",
+    );
+
   private readonly partitionActionsButton = (path: string) =>
     this.page.locator(`::-p-aria([name="Actions for ${path}"][role="button"])`);
 
   private readonly editPartitionMenuitem = () =>
     this.page.locator("::-p-aria(Edit[role='menuitem'])");
 
-  private readonly threeDotsButton = () =>
-    this.page.locator('::-p-aria([role="button"]):not([aria-label]):has(svg.agm-three-dots-icon)');
+  private readonly configurationActionsButton = () =>
+    this.page.locator("::-p-aria(Actions for this configuration[role='button'])");
 
-  public readonly storageAllocationWarningTextAlert = () =>
+  public readonly storageCalculationWarningText = () =>
+    this.page.locator("::-p-text(The configuration cannot be applied)");
+
+  private readonly showStorageCalculationDetailsButton = () =>
     this.page.locator(
-      "::-p-aria(It is not possible to allocate space for the boot partition[role='alert'])",
+      "::-p-aria(Show details about the failed storage calculation.[role='button'])",
     );
 
+  public readonly failedStorageCalculationText = () => this.page.locator("div[role='dialog'] p");
+
+  private readonly closeDialogButton = () => this.page.locator("::-p-aria(Close[role='button'])");
+
   private readonly resetToDefaultsMenuitem = () =>
-    this.page.locator("::-p-aria(Reset to defaults[role='menuitem'])");
+    this.page.locator(
+      "::-p-aria(Reset to defaults Start from scratch with the default configuration[role='menuitem'])",
+    );
 
   private readonly notConfiguredYetButton = () =>
     this.page.locator("::-p-aria(Not configured yet[role='button'])");
@@ -83,15 +90,20 @@ export class StorageSettingsPage {
   }
 
   async ensureStorageSettingsPresent() {
-    await this.settingsHeading().wait();
-  }
-
-  async selectUsedDisk() {
-    await this.useDiskButton().click();
+    await this.installationDevicesCaption().wait();
   }
 
   async changeTheDeviceToInstallTheSystem() {
-    await this.selectDeviceToInstallButton().click();
+    await this.deviceActionsButton().click();
+    await this.changeTargetDiskMenuitem().click();
+  }
+
+  async showStorageCalculationDetails() {
+    await this.showStorageCalculationDetailsButton().click();
+  }
+
+  async closeStorageCalculationDetails() {
+    await this.closeDialogButton().click();
   }
 
   async addMoreDevices() {
@@ -104,10 +116,6 @@ export class StorageSettingsPage {
 
   async editEncryption() {
     await this.editEncryptionButton().click();
-  }
-
-  async selectInstallationDevices() {
-    await this.installationDevicesTab().click();
   }
 
   async manageDasd() {
@@ -136,8 +144,8 @@ export class StorageSettingsPage {
     await this.editPartitionMenuitem().click();
   }
 
-  async moreOptions() {
-    await this.threeDotsButton().click();
+  async openConfigurationActions() {
+    await this.configurationActionsButton().click();
   }
 
   async resetToDefault(timeout: number = 30 * 1000) {
