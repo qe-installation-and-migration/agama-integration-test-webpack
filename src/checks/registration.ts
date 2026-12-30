@@ -49,11 +49,11 @@ export function enterProductRegistration({
       const trustRegistration = new TrustRegistrationCertificatePage(page);
       assert.deepEqual(
         await getTextContent(trustRegistration.titleText()),
-        "Registration certificate",
+        "Self-signed certificate",
       );
       assert.match(
         await getTextContent(trustRegistration.questionText()),
-        /Trying to import a self.signed certificate\. Do you want to trust it and register the product\?/,
+        /The registration server uses a self-signed certificate\. Do you want to trust the certificate\?/,
       );
       assert.deepEqual(
         await getTextContent(trustRegistration.issuerText()),
