@@ -12,9 +12,8 @@ export function changeFileSystemToBtrfsWithoutSnapshotsAndAdjustToMinSize() {
     const overview = new OverviewPage(page);
 
     await overview.goToStorage();
-    await storage.expandPartitions();
-    await storage.clickOptionForRoot();
-    await storage.editRootPartition();
+    await storage.showDeviceDetails();
+    await storage.editPartition("/");
     await configurePartition.setASpecificSize("5 GiB");
     await configurePartition.changeFileSystemToBtrfs();
     await waitUntilOverlaySettled(() => configurePartition.accept());
