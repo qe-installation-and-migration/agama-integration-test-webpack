@@ -73,8 +73,9 @@ async function startBrowser(
     headless,
     acceptInsecureCerts: true,
     timeout: 30000,
-    // This timeout is increased due to DASD format step review in future changes
-    protocolTimeout: 360000,
+    // A wait may last as long as the DASD format, which takes minutes (see
+    // checks/storage_dasd.ts), and no protocol call outlives this timeout
+    protocolTimeout: 11 * 60 * 1000,
     slowMo,
     defaultViewport: {
       width: 1280,
