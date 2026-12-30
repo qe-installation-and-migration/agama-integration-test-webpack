@@ -1,5 +1,5 @@
 import { it, page, getTextContent } from "../lib/helpers";
-import { getElementInCell } from "../lib/table";
+import { getElementInCell, getTextInCells } from "../lib/table";
 import { HeaderPage } from "../pages/header_page";
 import { OverviewPage } from "../pages/overview_page";
 import { StorageSettingsChangeDiskPage } from "../pages/storage_settings_change_disk_page";
@@ -14,9 +14,14 @@ export function changeDeviceToInstallTheSystem() {
     const header = new HeaderPage(page);
 
     await overview.goToStorage();
-    await storage.selectInstallationDevices();
-    await storage.selectUsedDisk();
     await storage.changeTheDeviceToInstallTheSystem();
+    const disk = await getTextInCells(
+      page,
+      storageSettingsChangeDisk.diskTableSelector,
+      "Size",
+      "5 GiB",
+      "Device",
+    );
     (
       await getElementInCell(
         page,
@@ -26,14 +31,21 @@ export function changeDeviceToInstallTheSystem() {
         "input[type='radio']",
       )
     ).click();
-    await storageSettingsChangeDisk.changeTo();
+    await storageSettingsChangeDisk.changeTo(`${disk} (5 GiB)`);
     await storage.ensureStorageSettingsPresent();
-    assert.deepEqual(
-      await getTextContent(storage.storageAllocationWarningTextAlert()),
-      'It is not possible to allocate space for the boot partition and for "/" (at least 12.5 GiB) and "swap" (1 GiB - 2 GiB).',
+    assert.match(
+      await getTextContent(storage.storageCalculationWarningText()),
+      /The configuration cannot be applied/,
     );
 
-    await storage.moreOptions();
+    await storage.showStorageCalculationDetails();
+    assert.deepEqual(
+      await getTextContent(storage.failedStorageCalculationText()),
+      'Applying the configuration implies allocating the boot partition and also "/" (at least 12.5 GiB) and "swap" (1 GiB - 2 GiB).',
+    );
+    await storage.closeStorageCalculationDetails();
+
+    await storage.openConfigurationActions();
     page.setDefaultTimeout(40000);
     await storage.resetToDefault();
     await storage.ensureStorageSettingsPresent();
