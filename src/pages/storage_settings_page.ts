@@ -3,8 +3,8 @@ import { type Page } from "puppeteer-core";
 export class StorageSettingsPage {
   private readonly page: Page;
 
-  private readonly selectMoreDevicesButton = () =>
-    this.page.locator("::-p-aria(More devices[role='button'])");
+  private readonly addMoreDevicesButton = () =>
+    this.page.locator("::-p-aria(Add more devices[role='button'])");
 
   private readonly useDiskButton = () => this.page.locator("::-p-aria(Use disk[role='button'])");
 
@@ -91,8 +91,8 @@ export class StorageSettingsPage {
     await this.selectDeviceToInstallButton().click();
   }
 
-  async selectMoreDevices() {
-    await this.selectMoreDevicesButton().click();
+  async addMoreDevices() {
+    await this.addMoreDevicesButton().click();
   }
 
   async previewResult() {
