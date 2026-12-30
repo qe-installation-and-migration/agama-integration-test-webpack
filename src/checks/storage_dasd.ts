@@ -4,6 +4,10 @@ import { DasdPage } from "../pages/dasd_page";
 import { OverviewPage } from "../pages/overview_page";
 import { HeaderPage } from "../pages/header_page";
 
+// dasdfmt writes the whole ECKD disk: it takes around five minutes for the
+// 41 GiB DASD of the openQA s390x zVM jobs, so it gets twice that time
+const DASD_FORMAT_TIMEOUT = 10 * 60 * 1000;
+
 export function prepareDasdStorage() {
   it(
     "should prepare DASD storage",
@@ -19,10 +23,9 @@ export function prepareDasdStorage() {
       await waitUntilOverlaySettled(() => dasd.activateDevice());
 
       await dasd.selectDeviceToFormat();
-      page.setDefaultTimeout(6 * 60 * 1000);
-      await waitUntilOverlaySettled(() => dasd.formatNowDevice());
+      await waitUntilOverlaySettled(() => dasd.formatNowDevice(), false, DASD_FORMAT_TIMEOUT);
       await header.goToInstallation();
     },
-    7 * 60 * 1000,
+    DASD_FORMAT_TIMEOUT + 60_000,
   );
 }
