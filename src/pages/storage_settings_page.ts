@@ -67,17 +67,14 @@ export class StorageSettingsPage {
       "::-p-aria(Reset to defaults Start from scratch with the default configuration[role='menuitem'])",
     );
 
-  private readonly notConfiguredYetButton = () =>
-    this.page.locator("::-p-aria(Not configured yet[role='button'])");
+  // the disk details panel of an unused device offers "Format device" instead of
+  // the removed "Not configured yet" button and its "Use the disk without partitions" menu
+  private readonly formatDeviceLink = () =>
+    this.page.locator("::-p-aria(Format device[role='link'])");
 
-  private readonly useTheDiskWithoutPartitionsMenuitem = () =>
-    this.page.locator(
-      "::-p-aria(Use the disk without partitions Format the whole device or mount an existing file system[role='menuitem'])",
-    );
-
-  private readonly bootOptionsTab = () => this.page.locator("::-p-aria(Boot options[role='tab'])");
-  private readonly changeBootOptionsButton = () =>
-    this.page.locator("a[href='#/storage/boot-device/edit']");
+  // the boot options moved from a tab to the "Boot disk: <selection>" link of the
+  // configuration summary; its accessible name changes with the selection
+  private readonly bootDiskLink = () => this.page.locator("a[href='#/storage/boot-device/edit']");
 
   private readonly addDeviceMenuitem = () =>
     this.page.locator("::-p-aria(Add device menu[role='menuitem'])");
@@ -156,19 +153,11 @@ export class StorageSettingsPage {
     await this.addDeviceMenuitem().click();
   }
 
-  async selectDiskNotConfiguredYet() {
-    await this.notConfiguredYetButton().click();
+  async openFormatDevice() {
+    await this.formatDeviceLink().click();
   }
 
-  async useTheDiskWithoutPartitions() {
-    await this.useTheDiskWithoutPartitionsMenuitem().click();
-  }
-
-  async selectBootOptions() {
-    await this.bootOptionsTab().click();
-  }
-
-  async changeBootOptions() {
-    await this.changeBootOptionsButton().click();
+  async openBootOptions() {
+    await this.bootDiskLink().click();
   }
 }

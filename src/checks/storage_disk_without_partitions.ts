@@ -17,8 +17,7 @@ export function setupWholeDiskForHome() {
     await storageSettings.addMoreDevices();
     await storageSettings.selectAnotherDisk();
     await waitUntilOverlaySettled(() => selectAnotherDisk.addDisk("Add vdb (30 GiB)"));
-    await storageSettings.selectDiskNotConfiguredYet();
-    await storageSettings.useTheDiskWithoutPartitions();
+    await storageSettings.openFormatDevice();
     await configureDisk.fillMountPoint("/home");
     await waitUntilOverlaySettled(() => configureDisk.accept());
     await header.goToInstallation();
