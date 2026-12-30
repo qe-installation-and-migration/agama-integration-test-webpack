@@ -36,15 +36,18 @@ export class StorageSettingsPage {
       "::-p-aria(Add LVM volume group Define a new LVM on top of one or several disks[role='menuitem'])",
     );
 
-  // investigate: aria cannot be used
-  private readonly expandPartitionsButton = () =>
-    this.page.locator("::-p-text(New partitions will be created)");
+  // the accessible name holds the device name, which the test does not know: match its prefix
+  private readonly deviceActionsButton = () =>
+    this.page.locator('tbody tr:first-child button[aria-label^="Actions for "]');
 
-  private readonly optionsForPartitionRootListitem = () =>
-    this.page.locator("::-p-aria(Options for partition /)");
+  private readonly deviceDetailsMenuitem = () =>
+    this.page.locator("::-p-aria(Details Customize how the disk will be used[role='menuitem'])");
 
-  private readonly editRootPartitionMenuitem = () =>
-    this.page.locator("::-p-aria(Edit /[role='menuitem'])");
+  private readonly partitionActionsButton = (path: string) =>
+    this.page.locator(`::-p-aria([name="Actions for ${path}"][role="button"])`);
+
+  private readonly editPartitionMenuitem = () =>
+    this.page.locator("::-p-aria(Edit[role='menuitem'])");
 
   private readonly threeDotsButton = () =>
     this.page.locator('::-p-aria([role="button"]):not([aria-label]):has(svg.agm-three-dots-icon)');
@@ -123,16 +126,14 @@ export class StorageSettingsPage {
     await this.page.locator(element).setTimeout(timeout).wait();
   }
 
-  async expandPartitions() {
-    await this.expandPartitionsButton().click();
+  async showDeviceDetails() {
+    await this.deviceActionsButton().click();
+    await this.deviceDetailsMenuitem().click();
   }
 
-  async clickOptionForRoot() {
-    await this.optionsForPartitionRootListitem().click();
-  }
-
-  async editRootPartition() {
-    await this.editRootPartitionMenuitem().click();
+  async editPartition(path: string) {
+    await this.partitionActionsButton(path).click();
+    await this.editPartitionMenuitem().click();
   }
 
   async moreOptions() {
